@@ -19,8 +19,13 @@ def prod(shape: tuple | list):
 
     return res
 
-# Step 2 - argsort (not yet solved)
-# TODO: implement
+# Step 2 - argsort
+def argsort(values):
+    """
+    Return idxs, sorted ascending by it's values 
+    """
+
+    return sorted(range(len(values)), key=lambda i: values[i])
 
 # Step 3 - make_op_enums (not yet solved)
 # TODO: implement
