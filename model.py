@@ -168,8 +168,14 @@ def expand(self, new_shape):
 
     return LazyBuffer(np.array(view))
 
-# Step 12 - lazybuffer_permute (not yet solved)
-# TODO: implement
+# Step 12 - lazybuffer_permute
+def permute(self, order):
+    
+    x:np.ndarray = self._np 
+
+    view = np.transpose(x, order)
+
+    return LazyBuffer(view)
 
 # Step 13 - Function (not yet solved)
 # TODO: implement
