@@ -112,22 +112,22 @@ def lazybuffer_binary_e(self, op, other):
 
     name:str = op.name 
 
-    if op == "ADD":
+    if name == "ADD":
         out = x1 + x2 
     
-    elif op == "SUB":
+    elif name == "SUB":
         out = x1 - x2 
     
-    elif op == "MUL":
+    elif name == "MUL":
         out = x1 * x2 
     
-    elif op == "DIV":
+    elif name == "DIV":
         out = x1 / x2 
 
-    elif op == "CMPLT":
+    elif name == "CMPLT":
         out = (x1 < x2).astype(x1.dtype)
 
-    elif op == "MAX":
+    elif name == "MAX":
         out = np.maximum(x1,x2)
 
     else:
