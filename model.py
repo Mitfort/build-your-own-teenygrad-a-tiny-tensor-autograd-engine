@@ -74,8 +74,35 @@ def rand(shape, seed=None):
 
     return LazyBuffer(arr)
 
-# Step 7 - lazybuffer_unary_e (not yet solved)
-# TODO: implement
+# Step 7 - lazybuffer_unary_e
+def e(self, op):
+    x:np.ndarray = self._np 
+    name:str = op.name
+    
+    if name == "NEG":
+        x = -x 
+    
+    elif name == "RELU":
+        x = np.maximum(x, 0)
+    
+    elif name == "LOG":
+        x = np.log(x)
+
+    elif name == "EXP":
+        x = np.exp(x)
+
+    elif name == "SQRT":
+        x = np.sqrt(x)
+
+    elif name == "SIGMOID":
+        x = 1.0 / (1.0 + np.exp(-x))
+
+    else:
+        raise ValueError("Invalid Operation")
+
+    return LazyBuffer(x)
+
+LazyBuffer.e = e
 
 # Step 8 - lazybuffer_binary_e (not yet solved)
 # TODO: implement
