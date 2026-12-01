@@ -49,8 +49,14 @@ def make_op_enums():
 
     return (UnaryOps, BinaryOps, ReduceOps, MovementOps)
 
-# Step 4 - LazyBuffer (not yet solved)
-# TODO: implement
+# Step 4 - LazyBuffer
+class LazyBuffer:
+    def __init__(self, np_array):
+        import numpy as np 
+
+        self._np = np.asarray(np_array)
+        self.shape = self._np.shape 
+        self.dtype = self._np.dtype
 
 # Step 5 - lazybuffer_const (not yet solved)
 # TODO: implement
