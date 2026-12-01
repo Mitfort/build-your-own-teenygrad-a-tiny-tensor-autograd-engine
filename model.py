@@ -41,7 +41,7 @@ def make_op_enums():
 
     UnaryOps = enum.Enum('UnaryOps', ['NEG', 'RELU', "LOG", "EXP", "SQRT", "SIGMOID"])
 
-    BinaryOps = enum.Enum('BinaryOps', ['ADD', "SUB", "MUL", "DIV", "CMPLT", "MAX"])
+    BinaryOps = enum.Enum('BinaryOps', ["ADD", "SUB", "MUL", "DIV", "CMPLT", "MAX"])
 
     ReduceOps = enum.Enum('ReduceOps', ["SUM", "MAX"])
 
@@ -104,8 +104,36 @@ def e(self, op):
 
 LazyBuffer.e = e
 
-# Step 8 - lazybuffer_binary_e (not yet solved)
-# TODO: implement
+# Step 8 - lazybuffer_binary_e
+def lazybuffer_binary_e(self, op, other):
+    x1:np.ndarray = self._np 
+    x2:np.ndarray = other._np 
+    out:np.ndarray = np.zeros_like(x1)
+
+    name:str = op.name 
+
+    if op == "ADD":
+        out = x1 + x2 
+    
+    elif op == "SUB":
+        out = x1 - x2 
+    
+    elif op == "MUL":
+        out = x1 * x2 
+    
+    elif op == "DIV":
+        out = x1 / x2 
+
+    elif op == "CMPLT":
+        out = (x1 < x2).astype(x1.dtype)
+
+    elif op == "MAX":
+        out = np.maximum(x1,x2)
+
+    else:
+        raise ValueError("Invalid Operation")
+
+    return LazyBuffer(out)
 
 # Step 9 - lazybuffer_r (not yet solved)
 # TODO: implement
